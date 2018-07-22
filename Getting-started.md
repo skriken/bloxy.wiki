@@ -1,114 +1,38 @@
-Hey, thanks for using bloxy!
-<br>
-Please follow this simple getting started tutorial on how to use bloxy if it is your first time!
+This will be a quick "start-up guide", useful for new developers to see how this module works.
+
+(I recommend using Visual Studio Code, as it has great debugging tools, and it supports JSDOC which means that you can see documentation while coding, and see the parameters without checking this site. Download link to Visual Studio Code is [here](https://code.visualstudio.com/download)
+
 <br>
 
-In order to use this module in your NodeJS project, please open the terminal in the project folder and enter `npm install bloxy`.
-<br>
+### Installing the module
 
-Wait for the installation to complete, then in your code add this little piece of code:
-<br>
-`const roblox = require('bloxy')`
-<br>
+You need to have [NodeJS](https://nodejs.org) on whatever system that you use, download either the featured or latest version. 
 
-Now, here's something you must do. bloxy is based on Classes, so to make sure you get it to work, you have to create a new "roblox" class. Below is an example of how it is done:
-<br>
-`var rbx = new roblox()`
-<br>
+To install the module to your current project, open up the terminal in your directory, and enter `npm install bloxy`, wait for the installation to finish.
+That's it, no more, no less.
 
-Now that you've done that, it is time to log in (if you do not need/want to log in, you can just scroll down till the end)
-<br>
-With bloxy, there are two different ways to log in. The first one is by providing the username and password, the second one is to provide the cookie ".ROBLOSECURITY".
 
-Here is how: 
-<br>
+### Setting up and preparing to use the module
+
+Now, once you have installed the module and you're ready to code, let's begin this little journey.
+First, in your code, you have to *require* bloxy.
+
+`var bloxy = require('bloxy')`
+
+Pretty easy if you ask me.
+Now, enough chit-chat, it's time to begin for real (for real this time).
+
+Now, you just required the module, but that is not enough to get things working.
+bloxy is built up by classes (for documentation, see MDN's tutorial [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes)
+
+You have to initialize bloxy before you can start using it, consider the code below:
 
 ```JavaScript
-const roblox = require('bloxy')
-
-// with username and password:
-var rbx = new roblox({
-     username: 'Username',
-     password: 'Password'
-})
-
-// OR with cookie
-var rbx = new roblox({
-    cookie:'.ROBLOSECURITY COOKIE'
-})
-
-// Then to log in:
-rbx.login().then( () => {
-     console.log(`Logged in as ${rbx.account.username}`)
-})
-
-
-```
-<br>
-There is how to log in.
-Now, once you log in, you can access your own profile details with `rbx.account` (see Class User).
-
-For an example, say we want to detect when new wall posts are made in a group, and delete them if the authors are assumed to be bots. 
-
-Now, bloxy is a bit different from other modules, so in order to check when they are being posted, you first have to get the group by id. 
-
-This is done like this:
-
-```JavaScript
-var groupId = 3544434
-
-rbx.getGroup(groupId).then(group=>{
-      
-})
+var bloxy = require('bloxy');
+let bloxyClient = new bloxy();
 ```
 
-What that does, is to get a group by id and make it a class and then return it.
-Next, is to create a new listener, like this:
-
-```JavaScript
-var onWallPost = new group.onWallPost(group)
-
-onWallPost.on('posts', function(newPosts) {
-      
-})
-```
-
-As you see, you will have to provide the group class when doing this.
-(Also note that different events have different event names, group shouts have the event 'shout', etc.)
-
-Alright, now we have made the code for getting a group and for listening to new posts, all that's left is to iterate through each new post and see if the code assumes it is a bot, and if it is, delete the post.
-
-```JavaScript
-
-newPosts.forEach(post=>{
-     post.isBot().then(isBot=>{
-         // isBot is a boolean
-            if (isBot) return post.delete();
-     })
-})
-```
-
-That's it, nothing else to add (unless you want to). Now your whole code should be like following:
-
-
-```JavaScript
-var groupId = 3544434
-
-rbx.getGroup(groupId).then(group => {
-    var onWallPost = new group.onWallPost(group)
-
-    onWallPost.on('posts', function (newPosts) {
-        newPosts.forEach(post => {
-            post.isBot().then(isBot => {
-                // isBot is a boolean
-                if (isBot) return post.delete();
-            })
-        })
-    })
-})
-
-
-```
-
-
-There's the whole code of how to do it, remember that you have to be logged in, and that the authenticated user has privelegies to delete posts and see the wall. Please, continue to read the documentation and see other tutorials.
+After you have done that, the variable "bloxyClient" now has access to all methods and properties shown in the [bloxy_noAuth class page](link plz)
+When initializing a bloxy client, you *can* also provide login credentials.
+The new version of bloxy actually supports 2FA (two factor authentication) that roblox has added.
+A tutorial on how to use it, can be found [here]()
