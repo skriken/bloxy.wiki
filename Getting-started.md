@@ -32,7 +32,7 @@ var bloxy = require('bloxy');
 let bloxyClient = new bloxy();
 ```
 
-After you have done that, the variable "bloxyClient" now has access to all methods and properties shown in the [bloxy_noAuth class page](link plz)
+After you have done that, the variable "bloxyClient" now has access to all methods and properties shown in the [bloxy_noAuth class page](https://github.com/MartinRBX/bloxy/wiki/Bloxy_noAuth-Class)
 When initializing a bloxy client, you *can* also provide login credentials.
 The new version of bloxy actually supports 2FA (two factor authentication) that roblox has added.
-A tutorial on how to use it, can be found [here]()
+A tutorial on how to use it, can be found [here](https://github.com/MartinRBX/bloxy/wiki/Using-2FA-(two-factor-authentication))
