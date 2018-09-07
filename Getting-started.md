@@ -1,6 +1,6 @@
 This will be a quick "start-up guide", useful for new developers to see how this module works.
 
-(I recommend using Visual Studio Code, as it has great debugging tools, and it supports JSDOC which means that you can see documentation while coding, and see the parameters without checking this site. Download link to Visual Studio Code is [here](https://code.visualstudio.com/download)
+(I recommend using Visual Studio Code, as it has great debugging tools, and it supports JSDOC which means that you can see documentation while coding, and see the parameters without checking the docs. Download link to Visual Studio Code is [here](https://code.visualstudio.com/download)
 
 <br>
 
@@ -17,7 +17,9 @@ That's it, no more, no less.
 Now, once you have installed the module and you're ready to code, let's begin this little journey.
 First, in your code, you have to *require* bloxy.
 
-`var bloxy = require('bloxy')`
+```JavaScript
+let bloxy = require('bloxy')
+```
 
 Pretty easy if you ask me.
 Now, enough chit-chat, it's time to begin for real (for real this time).
@@ -28,11 +30,11 @@ bloxy is built up by classes (for documentation, see MDN's tutorial [here](https
 You have to initialize bloxy before you can start using it, consider the code below:
 
 ```JavaScript
-var bloxy = require('bloxy');
-let bloxyClient = new bloxy();
+let bloxy = require('bloxy');
+let roblox = new bloxy();
 ```
 
-After you have done that, the variable "bloxyClient" now has access to all methods and properties shown in the [bloxy_noAuth class page](https://github.com/MartinRBX/bloxy/wiki/Bloxy_noAuth-Class)
+After you have done that, the variable "roblox" now has access to all methods and properties shown in the [BloxyClient](https://github.com/MartinRBX/bloxy/wiki/BloxyClient) page.
 When initializing a bloxy client, you *can* also provide login credentials.
 The new version of bloxy actually supports 2FA (two factor authentication) that roblox has added.
 A tutorial on how to use it, can be found [here](https://github.com/MartinRBX/bloxy/wiki/Using-2FA-(two-factor-authentication))
