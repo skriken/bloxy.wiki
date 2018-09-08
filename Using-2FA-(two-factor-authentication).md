@@ -10,8 +10,8 @@ Now, in the getting started tutorial, you saw how to install this module, and in
 Meaning, the code looks like this:
 
 ```JavaScript
-var bloxy = require('bloxy');
-var bloxyClient = new bloxy();
+let bloxy = require('bloxy');
+let roblox = new bloxy();
 ```
 
 ## Continuing
@@ -39,28 +39,30 @@ Now, you have to login, and that's pretty easy.
 
 ```JavaScript
 
-var bloxy = require('bloxy')
+let bloxy = require('bloxy')
 
-var bloxyClient = new bloxy({
+let bloxyClient = new bloxy({
    type: 'username',
    value: 'username',
    password: 'password'
 })
 
-bloxyClient.login().then(function(fullClient) {
+bloxyClient.login();
+
+bloxyClient.on('ready', function() {
 
 })
 ```
 
-After you have logged in, you are getting fullClient ([Bloxy class](link plz)), which contains *all* the methods available of bloxy. But if your account has 2FA enabled, you cannot use methods that require you to have signed in.
+After you have logged in, you can use all methods BloxyClient has to offer, which contains *all* the methods available of bloxy. But if your account has 2FA enabled, you cannot use methods that require you to be signed in.
 
 Now, this is where 2FA comes. Roblox sends you a 2FA code to your email (or phone?), and then you input it, and you get access to the roblox website. This is almost exactly what bloxy also does as well. How you get your verification code, and then verifies it, is up to you. I only added 2FA support.
 
-Now, in the full bloxy class, there is a property called "twostep" (accessed like: fullClient.twostep).
+Now, in the full bloxy class, there is a property called "twostep" (accessed like: roblox.twostep).
 
 
 These are the properties and functions of that property.
-
+``` 
 twostep {
    enabled: true | false,
    ticket: 'string',
@@ -69,6 +71,7 @@ twostep {
    verified: true | false,
    verify: AsyncFunction(code)
 }
+``` 
 
 Now, consider the following code:
 
@@ -77,24 +80,25 @@ Now, consider the following code:
 
 ```JavaScript
 
-var bloxy = require('bloxy')
+let bloxy = require('bloxy')
 
-var bloxyClient = new bloxy({
-   type: 'username',
-   value: 'username',
-   password: 'password'
+let roblox = new bloxy({
+    username: 'Username',
+    password: 'Password'
 })
 
-bloxyClient.login().then(function(fullClient) {
-   if (fullClient.twostep.enabled) {
-      fullClient.verify('3123211').then(success=>{
-          console.log("Verified: " + success);
-      })
-   }
+roblox.login();
+
+roblox.on('ready', function() {
+    if (roblox._setup.authTab.TwoStep.enabled == true) {
+        roblox._setup.authTab.TwoStep.verify('3123211').then(success=>{
+            console.log("2FA Success: " + success);
+        })
+    }
 })
 ```
 
-What this code does, is that it first requires the `bloxy` module, then intializes a new bloxy client with login credentials, then logs in, and in return it gets the full bloxy class/client.
+What this code does, is that it first requires the `bloxy` module, then intializes a new bloxy client with login credentials, then logs in. It emits 'ready' whenever the user has successfully logged in and is ready to proceed.
 
 Then, it checks if twostep is enabled on the account, and if it is, it called the function verify and gave the verification code as a paremeter.
 
@@ -104,40 +108,42 @@ If that was very complicated, I've made a layout below
 ## Split up
 required bloxy
 ```JavaScript
-var bloxy = require('bloxy')
+let bloxy = require('bloxy')
 ```
 
 created bloxy client
 ```JavaScript
-var bloxyClient = new bloxy()
+let roblox = new bloxy()
 ```
 
 entered the login credentials
 ```JavaScript
-var bloxyClient = new bloxy({
-    type: 'username',
-    value: 'username',
-    password: 'password'
+let roblox = new bloxy({
+    username: 'Username',
+    password: 'Password'
 })
 ```
 
 logs in
 ```JavaScript
-bloxyClient.login()
+roblox.login()
 ```
 
 gets the full bloxy client 
 ```JavaScript
-bloxyClient.login().then(function(fullClient) {
+roblox.on('ready', function () {
 
 })
 ```
 
 Checks if the user has 2FA enabled and verifies with the verification code from Roblox
 ```JavaScript
-if (fullClient.twostep.enabled) {
-    fullClient.twostep.verify('312312').then(success=>{
+if (roblox._setup.authTab.TwoStep.enabled) {
+    roblox._setup.authTab.TwoStep.verify('3123211').then(success=>{
         console.log(success);
     })
 }
 ```
+
+That is pretty much how to use 2FA with bloxy.
+Thanks for reading!
