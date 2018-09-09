@@ -1,6 +1,4 @@
-## Bloxy_noAuth class
-
-This page documents all methods of the Bloxy_noAuth class
+## BloxyClient
 
 ***
 
