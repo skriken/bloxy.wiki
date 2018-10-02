@@ -206,11 +206,11 @@ Checks if the user (identified by userId) can manage the asset (identified by it
 ***
 
 ### changeBlurb
-##### message
+##### newblurb
 Updates the authenticated user's blurb. (Account PIN must be disabled for it to work) (Must be signed in)
 
 **Parameters**
-- message (String)
+- newBlurb (String)
 
 **Returns**
 - Promise (Boolean)
@@ -225,11 +225,11 @@ Updates the authenticated user's blurb. (Account PIN must be disabled for it to 
 ***
 
 ### changeStatus
-##### message
+##### newStatus
 Updates the authenticated user's status. (Must be signed in)
 
 **Parameters**
-- message (String)
+- newStatus (String)
 
 **Returns**
 - Promise (Boolean)
