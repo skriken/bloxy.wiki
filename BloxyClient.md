@@ -1,9 +1,12 @@
-## BloxyClient
+## Bloxy_noAuth class
+
+This page documents all methods of the Bloxy_noAuth class
 
 ***
 
 [](#top)
- - **Methods**
+ - **[Methods](#methods)**
+    ***
     - [acceptFriendRequest](#acceptfriendrequest)
     - [addDeveloperProduct](#adddeveloperproduct)
     - [archiveMessages](#archivemessages)
@@ -46,15 +49,36 @@
     - [ownsAsset](#ownsasset)
     - [redeemPromoCode](#redeempromocode)
     - [searchUsers](#searchusers)
+    - [searchGroups](#searchgroups)
     - [unblockUser](#unblockuser)
     - [unfollowUser](#unfollowuser)
     - [unfriendUser](#unfriendUser)
     - [uploadAsset](#uploadasset)
     - [setCacheDuration](#setcacheduration)
+    - [_request](#_request)
+ - **[Events](#events)**
+    ***
+    - [ready](#ready)
+    - [assetAdded](#assetadded)
+    - [assetRemoved](#assetremoved)
+    - [conversationRemoved](#conversationremoved)
+    - [friendRequestReceived](#friendrequestreceived)
+    - [friendRequestSent](#friendrequestsent)
+    - [lostFriend](#lostfriend)
+    - [message](#message)
+    - [messageArchived](#messagearchived)
+    - [messageRead](#messageread)
+    - [messageUnarchived](#messageunarchived)
+    - [messageUnread](#messageunread)
+    - [notification](#notification)
+    - [presenceChanged](#presencechanged)
 
 ***
 
 
+
+## Methods
+***
 ### acceptFriendRequest
 ##### userId
 Accepts a friend request from the user (Must be signed in)
@@ -332,6 +356,9 @@ Gets messages that are archived belonging to the authenticated user (Must be sig
 ### getVerificationStatus
 ##### identifier, platform
 Gets the user's verification status using Eryn's API ([link here](https://verify.eryn.io/api))
+
+**PLEASE** Respect the API's ratelimits by sending **MAXIMUM 60 requests per 60 seconds**
+Bloxy has a local "prevention" to make sure you don't exceed this. Removing it and exceeding the limits will get you blocked from using her API.
 
 **Parameters**
 - identifier (Number) - The UserId for either roblox or discord
@@ -1161,3 +1188,296 @@ Sets the duration for caching
 
 })
 ```
+
+
+***
+
+
+### _request
+##### url, *(options*)
+Performs a request from the current client
+
+**Paramaters**
+- url (String) - The Unique Resource Locator to a website (aka. [https://www.roblox.com](https://www.roblox.com/))
+- *options (Object)* - If you want to add some extra options to the request
+- *options.body (Any)* (Look up at [request](https://www.npmjs.com/package/request))
+- *options.form (Any)* (Look up at [request](https://www.npmjs.com/package/request))
+- *options.formData (Any)* (Look up at [request](https://www.npmjs.com/package/request))
+- *options.json (Object)* (Look up at [request](https://www.npmjs.com/package/request))
+- *options.method (String)* (Look up at [request](https://www.npmjs.com/package/request))
+
+
+**Returns**
+- Promise (Object)
+- Object.res
+- Object.jar
+- Object.xcsrf
+
+**Example**
+```JavaScript
+._request('https://www.roblox.com/', {
+    method:" GET"
+}).then(returned=>{
+
+})
+```
+
+***
+
+### getVerificationStatus
+##### userId, *(platform)*
+Uses [Eryn's](https://eryn.io/) [api](https://verify.eryn.io/api) to get a user's verification status.
+
+**Parameters**
+
+- userId (Number | String) - Either the user's roblox id or discord user id
+- *platform (String)* - Either 'roblox' or 'discord'
+
+**Returns**
+
+- Class-RoVerResponseDiscord
+
+
+**Example**
+```JavaScript
+.getVerificationStatus('18442032', 'roblox').then(status=>{
+    console.log(status);
+})
+```
+
+
+***
+***
+
+
+## Events
+
+***
+
+Listen to events using `bloxyClient.on('eventName', function(callback1) {})`
+Callback values will be under the event name.
+
+### ready 
+##### *(callback values*)
+Fired whenever the bloxy client has signed in. If you have 2FA enabled, you need to follow [this guide here](https://github.com/MartinRBX/bloxy/wiki/Using-2FA-(two-factor-authentication)). Do not use any methods that require you to be signed in (friendUser, messageUser etc.)
+
+
+**Callback values**
+
+
+**Example**
+```JavaScript
+.on('ready', function() {
+    console.log("Logged in");
+})
+```
+
+***
+
+### assetAdded
+##### *(callback values*) assetTypeId, assetId
+Fired whenever the authenticated roblox user has received a new roblox item (hat, any item in the catalog etc.)
+
+**Callback values**
+
+- assetTypeId (Number) - The type of the asset (an id)
+- assetId (Number) - The id of the asset
+
+**Example**
+```JavaScript
+.on('assetAdded', function (typeId, assetId) {
+    console.log(`Received asset ${assetId} which is type: ${typeId}`)
+})
+```
+
+***
+
+### assetRemoved
+##### assetTypeId, assetId
+Fired whenever the authenticated roblox user lost an item that they previously owned
+
+**Callback values**
+
+- assetTypeId (Number)
+- assetId (Number)
+
+**Example**
+```JavaScript
+.on('assetRemoved', function (typeId, assetId) {
+    console.log(`Lost asset ${assetId} which was type ${typeId}`)
+})
+```
+
+***
+
+
+### conversationRemoved
+##### conversationId
+Fired usually when unfriending users, you will lose the conversation with them
+
+**Callback values**
+
+- conversationId (Number) - The id of the conversation you had between you and the user
+
+**Example**
+```JavaScript
+.on('conversationRemoved', function (conversationId) {
+    console.log(`Lost conversation ${conversationId}`)
+})
+```
+
+***
+
+### friendRequestReceived
+##### userId
+Fired whenever a user sends a friend request to you
+
+**Callback values**
+
+- userId (Number) - The id of the user who sent the friend request
+
+**Example**
+```JavaScript
+.on('friendRequestReceived', function (userId) {
+    console.log(`User ${userId} sent a friend request`)
+})
+```
+
+***
+
+### friendRequestSent
+##### userId
+Fired when you send a friend request to someone
+
+**Callback values**
+
+- userId (Number) - The id of the user you sent the friend request to
+
+**Example**
+```JavaScript
+.on('friendRequestSent', function (userId) {
+    console.log(`Sent a friend request to ${userId}`)
+})
+```
+
+***
+
+
+### lostFriend
+##### userId
+Fired when the authenticated roblox user loses a friend (aka. unfriend)
+
+**Callback values**
+
+- userId (Number) - The id of the user that you were unfriended with
+
+**Example**
+```JavaScript
+.on('lostFriend', function (userId) {
+    console.log(`Lost ${userId} as friend!`)
+})
+```
+
+***
+
+### message
+##### messageId
+Fired when the authenticated roblox user receives a new message
+
+**Callback values**
+
+- messageId (Number) - The id of the message that you just received
+
+**Example**
+```JavaScript
+.on('message', function(messageId) {
+    console.log(`Received new message with id ${messageId}`)
+})
+```
+
+***
+
+### messageArchived
+##### messageId
+Fired when a message has been moved from the inbox to the archive on the authenticated roblox user
+
+**Callback values**
+
+- messageId (Number) - The id of the message that was archived
+
+**Example**
+```JavaScript
+.on('messageArchived', function (messageId) {
+    console.log(`Archived message ${messageId}`)
+})
+```
+
+***
+
+### messageRead
+##### messageId
+Fired when the authenticated user has acknowledged to read a message (aka. just read one) or marked as read
+
+**Callback values**
+
+- messageId (Number) - The id of the message that was just read
+
+**Example**
+```JavaScript
+.on('messageRead', function (messageId) {
+    console.log(`Read message ${messageId}`)
+})
+```
+
+***
+
+### messageUnarchived
+##### messageId
+Fired when a message has been moved from the archive to the inbox
+
+**Callback values**
+
+- messageId (Number) - The id of the message that was moved to the inbox
+
+**Example**
+```JavaScript
+.on('messageUnarchived', function(messageId) {
+    console.log(`Message ${messageId} was unarchived`)
+})
+```
+
+***
+
+### messageUnread
+##### messageId
+Fired when a message has been marked as unread
+
+**Callback values**
+
+- messageId (Number) - The id of the message that was marked as unread
+
+**Example**
+```JavaScript
+.on('messageUnread', function (messageId) {
+    console.log(`Message ${messageId} was marked as unread`)
+})
+```
+
+***
+
+### presenceChanged
+##### userId
+Fired when one of the authenticated roblox user's friends have had their presence changed (stopped using studio, started a game etc.)
+
+**Callback values**
+
+- userId (Number) - The id of the user that had their presence changed
+
+**Example**
+```JavaScript
+.on('presenceChanged', function (userId) {
+    console.log(`User ${userId} had their presence changed`)
+})
+```
+
+***
