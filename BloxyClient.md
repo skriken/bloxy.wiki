@@ -55,6 +55,7 @@ This page documents all methods of the Bloxy_noAuth class
     - [unfriendUser](#unfriendUser)
     - [uploadAsset](#uploadasset)
     - [setCacheDuration](#setcacheduration)
+    - [setProxy](#setproxy)
     - [_request](#_request)
  - **[Events](#events)**
     ***
@@ -1191,6 +1192,23 @@ Sets the duration for caching
 
 
 ***
+
+
+### setProxy
+##### *(url)*
+Sets the new proxy (or removes current one by providing null)
+
+**Parameters**
+- url (String | null) - The new proxy or null to remove current proxy
+
+**Returns**
+
+- Nothing
+
+**Example**
+```JavaScript
+.setProxy('http://proxy-service:abc@def.ghi-jkl.com:12345')
+```
 
 
 ### _request
