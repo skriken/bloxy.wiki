@@ -1198,7 +1198,7 @@ Sets the duration for caching
 Performs a request from the current client
 
 **Paramaters**
-- url (String) - The Unique Resource Locator to a website (aka. [https://www.roblox.com](https://www.roblox.com/))
+- url (String) - The URL ([Uniform Resource Locator](https://en.wikipedia.org/wiki/URL)) to a website (aka. [https://www.roblox.com](https://www.roblox.com/))
 - *options (Object)* - If you want to add some extra options to the request
 - *options.body (Any)* (Look up at [request](https://www.npmjs.com/package/request))
 - *options.form (Any)* (Look up at [request](https://www.npmjs.com/package/request))
